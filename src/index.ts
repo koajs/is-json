@@ -30,7 +30,8 @@ const hasPipeMethod = (body: NonNullable<unknown>): body is PipeableBody => {
 }
 
 export function isJSON(body?: unknown): boolean {
-  if (!body || typeof body === 'string') return false
+  if (!body) return body === false || body === 0
+  if (typeof body === 'string') return false
 
   return !hasPipeMethod(body) && !Buffer.isBuffer(body)
 }

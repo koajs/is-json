@@ -21,6 +21,8 @@ import isJSON from '@koa/is-json'
 
 isJSON({ message: 'hello' }) // true
 isJSON([1, 2, 3]) // true
+isJSON(false) // true
+isJSON(0) // true
 isJSON('hello') // false
 isJSON(Buffer.from('hello')) // false
 isJSON(createReadStream('file.txt')) // false
@@ -38,8 +40,9 @@ const { isJSON } = require('@koa/is-json')
 
 ### `isJSON(body?)`
 
-`isJSON` returns `true` for truthy values, except strings, buffers, and values
-with a callable `pipe` property. It returns `false` otherwise.
+`isJSON` accepts truthy values except strings, buffers, and values with a
+callable `pipe` property. Of the falsy values, it accepts only `false` and
+numeric zero (including `-0`).
 
 ### Types
 

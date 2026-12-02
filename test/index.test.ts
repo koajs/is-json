@@ -20,8 +20,6 @@ describe('isJSON', () => {
   const rejectedBodies: Array<{ name: string; body: JsonBody | undefined }> = [
     { name: 'undefined', body: undefined },
     { name: 'null', body: null },
-    { name: 'false', body: false },
-    { name: 'zero', body: 0 },
     { name: 'an empty string', body: '' },
     { name: 'a string', body: 'hello' },
     { name: 'a Buffer', body: Buffer.from('hello') },
@@ -37,6 +35,9 @@ describe('isJSON', () => {
 
   const acceptedBodies: Array<{ name: string; body: JsonBody }> = [
     { name: 'true', body: true },
+    { name: 'false', body: false },
+    { name: 'zero', body: 0 },
+    { name: 'negative zero', body: -0 },
     { name: 'a non-zero number', body: 42 },
     { name: 'an empty object', body: {} },
     { name: 'a nested object', body: { message: 'hello', count: 2 } },
@@ -82,6 +83,7 @@ describe('isJSON', () => {
       expected: boolean
     }> = [
       { name: 'NaN', body: Number.NaN, expected: false },
+      { name: 'a zero BigInt', body: 0n, expected: false },
       {
         name: 'a function with a pipe method',
         body: pipeableFunction,
